@@ -173,10 +173,7 @@ public ActionResult SendWelcomeMessage()
      return RedirectToAction("Index");
 }
 ```
-
-
-
-
+Now, you know the basics of sending emails using MvcMailer. However, you could a lot more with MvcMailer. Keep reading if you are interested!
 
 
 
