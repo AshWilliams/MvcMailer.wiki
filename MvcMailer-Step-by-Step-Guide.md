@@ -7,7 +7,7 @@ MvcMailer provides you with an ActionMailer style email sending NuGet Package fo
 Open package manager and type:
 
 ```sh
-> install-package MvcMailer
+PM> install-package MvcMailer
 ```
 
 This should produce something like the following:
@@ -25,3 +25,72 @@ Successfully added 'EFCodeFirst 0.8' to MvcMailer-Example.
 Successfully added 'T4Scaffolding 0.9.6' to MvcMailer-Example.
 Successfully added 'MvcMailer 0.9' to MvcMailer-Example.
 ```
+MvcMailer is at version 0.9 at the time of writing this wiki.
+
+## Scaffold Your Mailer
+Scaffold is your one-liner friend that produces mailers, their master pages and views. Run the following command in your Package Manager console:
+
+```sh
+PM> Scaffold Mailer UserMailer Welcome,PasswordReset
+```
+
+You should see the following:
+
+```sh
+Added MyScaffolder output 'Mailers\IUserMailer.cs'
+Added MyScaffolder output 'Mailers\UserMailer.cs'
+Added MyScaffolder output 'Views\UserMailer\_Layout.cshtml'
+Added MyScaffolder output 'Views\UserMailer\Welcome.cshtml'
+Added MyScaffolder output 'Views\UserMailer\PasswordReset.cshtml'
+```
+
+If you follow the output, you will see the following:
+
+* **Mailers\IUserMailer.cs** defines your mailer interface with two methods - Welcome and PasswordReset.
+
+* **Mailers\UserMailer.cs** is your Mailer class that implements IUserMailer and extends MailerBase. MailerBase extends ControllerBase so that your mailer is just like your controller. 
+
+Your UserMailer already has meaningful code in it, for example look at the following Welcome() method:
+
+```csharp
+public virtual MailMessage Welcome()
+{
+	var mailMessage = new MailMessage{Subject = "Welcome"};
+
+	//mailMessage.To.Add("some-email@example.com");
+	//ViewBag.Data = someObject;
+	PopulateBody(mailMessage, viewName: "Welcome");
+
+	return mailMessage;
+}
+```
+Typically, you will edit this method body and pass models to your views, as you do in your controllers. You can use ViewData, ViewBag and strongly typed Models with your views and master pages.
+
+* **Views\UserMailer** contains your master page and email views.
+
+## Configure SMTP Client
+
+MvcMailer already added the following smtp configuration section in your web.config file. Open web.config and you will see the following:
+
+```xml
+      <!-- Method#1: Configure smtp server credentials -->
+      <smtp from="some-email@gmail.com">
+        <network enableSsl="true" host="smtp.gmail.com" port="587" userName="some-email@gmail.com" password="valid-password" />
+      </smtp>
+      <!-- Method#2: Dump emails to a local directory -->
+      <!--
+      <smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
+            <specifiedPickupDirectory pickupDirectoryLocation="c:\temp\"/>
+      </smtp>
+      -->
+```
+
+You can use the credentials from a Gmail account or use your favorite SMTP client - just specify the values in the config file and you are good to go.
+
+In case you want to drop the emails in a local folder, just use Method 2. In case you are new to .Net Mail library, this configuration is used by the System.Net.Mail library and there is nothing specific to MvcMailer.
+
+
+
+
+
+
