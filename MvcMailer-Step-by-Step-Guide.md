@@ -34,6 +34,9 @@ Scaffold is your one-liner friend that produces mailers, their master pages and 
 PM> Scaffold Mailer UserMailer Welcome,PasswordReset
 ```
 
+PM> Scaffold Mailer UserMailer Welcome,PasswordReset
+```
+
 You should see the following:
 
 ```sh
@@ -68,6 +71,13 @@ Typically, you will edit this method body and pass models to your views, as you 
 
 * **Views\UserMailer** contains your master page and email views.
 
+Using Scaffold, you can generate as many Mailers as you want, for example:
+
+```sh
+PM> Scaffold Mailer CommentMailer CommentPosted,Liked
+PM> Scaffold Mailer ReportMailer ReportProduced,ReportSent,ReportLoading
+```
+
 ## Configure SMTP Client
 
 MvcMailer already added the following smtp configuration section in your web.config file. Open web.config and you will see the following:
@@ -77,17 +87,21 @@ MvcMailer already added the following smtp configuration section in your web.con
       <smtp from="some-email@gmail.com">
         <network enableSsl="true" host="smtp.gmail.com" port="587" userName="some-email@gmail.com" password="valid-password" />
       </smtp>
-      <!-- Method#2: Dump emails to a local directory -->
-      <!--
-      <smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
-            <specifiedPickupDirectory pickupDirectoryLocation="c:\temp\"/>
-      </smtp>
-      -->
 ```
 
 You can use the credentials from a Gmail account or use your favorite SMTP client - just specify the values in the config file and you are good to go.
 
-In case you want to drop the emails in a local folder, just use Method 2. In case you are new to .Net Mail library, this configuration is used by the System.Net.Mail library and there is nothing specific to MvcMailer.
+In case you want to drop the emails in a local folder, just uncomment Method 2 and comment out method 1.
+
+```xml
+      <!-- Method#2: Dump emails to a local directory -->      
+      <smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
+            <specifiedPickupDirectory pickupDirectoryLocation="c:\temp\"/>
+      </smtp>      
+```
+
+In case you are new to .Net Mail library, this configuration is used by the System.Net.Mail library and there is nothing specific to MvcMailer.
+
 
 
 
