@@ -120,7 +120,7 @@ public virtual MailMessage Welcome()
 ```
 
 ### Edit Your Master Page
-Edit Views/UserMailer/_Layout.cshtml to set your master page.
+Edit Views/UserMailer/_Layout.cshtml to write your email master page.
 ```html
 <html>
 	<head></head>
@@ -135,7 +135,7 @@ Edit Views/UserMailer/_Layout.cshtml to set your master page.
 </html>
 ```
 ### Edit Your View
-Edit Views/UserMailer/Welcome.cshtml to set your view:
+Edit Views/UserMailer/Welcome.cshtml to write your email content that goes inside the master page:
 
 ```html
 Hello @ViewBag.Name:<br />
