@@ -103,7 +103,7 @@ In case you want to drop the emails in a local folder, just uncomment Method 2 a
 In case you are new to the .Net Mail library, this configuration is used by the System.Net.Mail and there is nothing specific to MvcMailer.
 
 ## Send Email
-### Edit Mailer Method
+### Edit Your Mailer
 You will edit your mailer method and pass useful data to views. For example, you can do the following:
 
 ```csharp
@@ -119,7 +119,7 @@ public virtual MailMessage Welcome()
 }
 ```
 
-### Edit View
+### Edit Your Master Page
 Edit Views/UserMailer/_Layout.cshtml to set your master page.
 ```html
 <html>
@@ -134,7 +134,7 @@ Edit Views/UserMailer/_Layout.cshtml to set your master page.
 	</body>
 </html>
 ```
-
+### Edit Your View
 Edit Views/UserMailer/Welcome.cshtml to set your view:
 
 ```html
