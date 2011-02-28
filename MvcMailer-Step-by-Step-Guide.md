@@ -2,6 +2,20 @@
 
 MvcMailer provides you with an ActionMailer style email sending NuGet Package for ASP.Net MVC 3. So, you can produce professional looking emails composed of your MVC master pages and views with ViewBag.
 
+## Why MvcMailer?
+
+Because you want to:
+
+* Get rid of Spaghetti code 
+* Write clean code to send dynamic emails
+* Reuse the power of master pages, views and data
+* Easily write unit test for email sending code
+* Send multi-part emails
+* Send emails with attachments
+* Do some or all the above painlessly.
+
+Now that you are convinced, please install the package!
+
 ## Install MvcMailer NuGet Package
 
 Open your package manager and type:
@@ -33,10 +47,6 @@ Scaffold is your one-liner friend that produces mailers, their master pages and 
 ```sh
 PM> Scaffold Mailer UserMailer Welcome,PasswordReset
 ```
-
-PM> Scaffold Mailer UserMailer Welcome,PasswordReset
-```
-
 You should see the following:
 
 ```sh
@@ -119,6 +129,30 @@ public virtual MailMessage Welcome()
 }
 ```
 
+
+### Pass Data to Mailer Views
+
+You can use the following ways to pass data to view:
+
+```csharp
+
+// Use ViewBag
+ViewBag.Name = "Sohan";
+ViewBag.Comment = myComment;
+...
+
+//Or, use ViewData
+ViewData["Name"] = "Sohan";
+ViewData["Comment"] = myComment;
+...
+
+//Or, Use Strongly Typed Model
+var comment = new Comment {From = me, To = you, Message = "Great Work!"};
+ViewData = new ViewDataDictionary(comment);
+            
+```
+
+
 ### Edit Your Master Page
 Edit Views/UserMailer/_Layout.cshtml to write your email master page.
 ```html
@@ -140,6 +174,14 @@ Edit Views/UserMailer/Welcome.cshtml to write your email content that goes insid
 ```html
 Hello @ViewBag.Name:<br />
 Welcome to MvcMailer and enjoy your time!<br />
+```
+
+### Absolute URL Using Url.Abs 
+
+Unlike the relative URLs in your web app, your email recipients will need to get absolute URLs for links and images. You can use the Url.Abs extension method from MvcMailer as shown below:
+
+```csharp
+Please <a href="@Url.Abs(Url.Action("Index", "Home"))">Visit Us</a> to find more.
 ```
 
 ### Send Mail from Controller
@@ -176,7 +218,7 @@ public ActionResult SendWelcomeMessage()
 
 Now, you know the basics of sending emails using MvcMailer. However, you could a lot more with MvcMailer. Keep reading if you are interested!
 
-## Unit Testing Mailers
+## Unit Test Your Mailers
 
 If you have a mailer method like the following:
 
@@ -241,7 +283,7 @@ namespace MvcMailer_Example.Tests.Mailers
 
 ```
 
-## Unit Testing A Controller That Uses Mailer
+## Unit Test A Controller That Uses Mailer
 Since the scaffold generates the interface for you, its as easy as testing model repositories. Say, you have the following controller action that sends an Email:
 
 ```csharp
@@ -255,6 +297,7 @@ public ActionResult SendWelcomeMessage()
 You can write the following test for this:
 
 ```csharp
+
 using System.Net.Mail;
 using System.Web.Mvc;
 using Moq;
@@ -311,7 +354,7 @@ namespace MvcMailer_Example.Tests.Controllers
 
 ```
 
-## Sending Email with Attachments
+## Send Email with Attachments
 
 Just add your attachments to your MailMessage object. For example, you can do the following:
 
@@ -326,36 +369,25 @@ public virtual MailMessage Welcome(string attachmentPath)
 }
 ```
 
+## Send Multi-part Emails
 
-## Passing Data to Mailer Views
+You can send both text/plain and text/html parts for a single email. Just add your text and html views like the following:
 
-You can use the following ways to pass data to view:
+```sh
+Views
+|--- UserMailer
+     |--- _Layout.cshtml              => email master page for text/html
+     |--- Welcome.cshtml              => email content for text/html
 
-```csharp
-
-// Use ViewBag
-ViewBag.Name = "Sohan";
-ViewBag.Comment = myComment;
-...
-
-//Or, use ViewData
-ViewData["Name"] = "Sohan";
-ViewData["Comment"] = myComment;
-...
-
-//Or, Use Strongly Typed Model
-var comment = new Comment {From = me, To = you, Message = "Great Work!"};
-ViewData = new ViewDataDictionary(comment);
-            
+     |--- _Layout.text.cshtml         => email master page for text/plain
+     |--- Welcome.text.cshtml         => email content for text/plain
 ```
 
-## Multi-part Emails
+MvcMailer will look for both text and html versions. In case it finds both, it will send a multi-part email containing both parts. Otherwise, it will decide based on what is passed to UserMailer.IsBodyHtml property.
 
-You can send both text/plain and text/html parts for a single email. To do this, you will need the following:
+## Upcoming Features
 
-* Add two email master pages, e.g. Views/UserMailer/_Layout.cshtml and Views/UserMailer/_Layout.text.cshtml 
-* Add two email content pages, e.g. Views/UserMailer/Welcome.cshtml and Views/UserMailer/Welcome.text.cshtml
-* The pair ending with .text.cshtml will be renderd as text/plain and the other pair will be text/html MIME.
-* No change necessary in your UserMailer or controller code. Its all done based on convention.
-
-
+* Improved multi-part emailing
+* Email sending from a background process
+* VB Code example
+* Example and tool support for using aspx view.
