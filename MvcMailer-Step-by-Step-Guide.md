@@ -6,13 +6,10 @@ MvcMailer provides you with an ActionMailer style email sending NuGet Package fo
 
 Because you want to:
 
-* Get rid of Spaghetti code 
-* Write clean code to send dynamic emails
+* Get write clean code to send emails instead of spaghetti code
 * Reuse the power of master pages, views and data
 * Easily write unit test for email sending code
 * Send multi-part emails
-* Send emails with attachments
-* Send emails asynchronously
 * Do some or all the above **painlessly**.
 
 Now that you are convinced, please install the package!
@@ -32,7 +29,7 @@ You will see something like the following:
 Done.
 'EFCodeFirst (≥ 0.8)' not installed. Attempting to retrieve dependency from source...
 Done.
-You are downloading EFCodeFirst from Microsoft, the license agreement to which is available at http://go.microsoft.com/fwlink/?LinkID=206497. Check the package for additional dependencies, which may come with their own license agreement(s). Your use of the package and dependencies constitutes your acceptance of their license agreements. If you do not accept the license agreement(s), then delete the relevant components from your device.
+You are downloading EFCodeFirst from Microsoft, the license agreement to which is available at...
 Successfully installed 'EFCodeFirst 0.8'.
 Successfully installed 'T4Scaffolding 0.9.6'.
 Successfully installed 'MvcMailer 0.9'.
@@ -44,7 +41,8 @@ Successfully added 'MvcMailer 0.9' to MvcMailer-Example.
 MvcMailer is at version 0.9 at the time of writing this wiki.
 
 ## Scaffold Your Mailer
-Scaffold is your one-liner friend that produces mailers, their master pages and views. Run the following command in your Package Manager console:
+
+Scaffold is your friend that produces your mailer with master pages and views. Run the following command in your Package Manager console:
 
 ```sh
 PM> Scaffold Mailer UserMailer Welcome,PasswordReset
@@ -60,13 +58,9 @@ Added MyScaffolder output 'Views\UserMailer\Welcome.cshtml'
 Added MyScaffolder output 'Views\UserMailer\PasswordReset.cshtml'
 ```
 
-Now, you got these files into your project:
+**Mailers\IUserMailer.cs** defines your mailer interface with two methods - Welcome and PasswordReset. **Mailers\UserMailer.cs** is your Mailer class that implements IUserMailer and extends MailerBase. MailerBase extends ControllerBase so that your mailer is just like your controller. 
 
-* **Mailers\IUserMailer.cs** defines your mailer interface with two methods - Welcome and PasswordReset.
-
-* **Mailers\UserMailer.cs** is your Mailer class that implements IUserMailer and extends MailerBase. MailerBase extends ControllerBase so that your mailer is just like your controller. 
-
-Your UserMailer already has meaningful code in it, for example take a look at the following Welcome() method:
+Your already got meaningful code in UserMailer. For example, take a look at the following Welcome() method:
 
 ```csharp
 public virtual MailMessage Welcome()
@@ -81,11 +75,9 @@ public virtual MailMessage Welcome()
 }
 ```
 
-Typically, you will edit this method body and pass models to your views, as you do in your controllers. You can use ViewData, ViewBag and strongly typed Models with your views and master pages.
+Typically, you will edit this method body and pass models to your views, as you do in your controllers. You can use ViewData, ViewBag and strongly typed Models with your views and master pages. **Views\UserMailer** contains your master page and email views.
 
-* **Views\UserMailer** contains your master page and email views.
-
-Using Scaffold, you can generate as many Mailers as you want, for example:
+However, if you need more mailers, just use the scaffold command as follows:
 
 ```sh
 PM> Scaffold Mailer CommentMailer CommentPosted,Liked
@@ -97,10 +89,10 @@ PM> Scaffold Mailer ReportMailer ReportProduced,ReportSent,ReportLoading
 MvcMailer already added the following smtp configuration section in your web.config file. Open web.config and you will see the following:
 
 ```xml
-      <!-- Method#1: Configure smtp server credentials -->
-      <smtp from="some-email@gmail.com">
-        <network enableSsl="true" host="smtp.gmail.com" port="587" userName="some-email@gmail.com" password="valid-password" />
-      </smtp>
+<!-- Method#1: Configure smtp server credentials -->
+<smtp from="some-email@gmail.com">
+     <network enableSsl="true" host="smtp.gmail.com" port="587" userName="some-email@gmail.com" password="valid-password" />
+</smtp>
 ```
 
 You can use the credentials from a Gmail account or use your favorite SMTP client - just specify the values in the config file and you are good to go.
@@ -108,10 +100,10 @@ You can use the credentials from a Gmail account or use your favorite SMTP clien
 In case you want to drop the emails in a local folder, just uncomment Method 2 and comment out method 1.
 
 ```xml
-      <!-- Method#2: Dump emails to a local directory -->      
-      <smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
-            <specifiedPickupDirectory pickupDirectoryLocation="c:\temp\"/>
-      </smtp>      
+<!-- Method#2: Dump emails to a local directory -->      
+<smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
+     <specifiedPickupDirectory pickupDirectoryLocation="c:\temp\"/>
+</smtp>      
 ```
 
 In case you are new to the .Net Mail library, this configuration is used by the System.Net.Mail and there is nothing specific to MvcMailer.
@@ -136,24 +128,27 @@ public virtual MailMessage Welcome()
 
 ### Pass Data to Mailer Views
 
-You can use the following ways to pass data to view:
+From your Mailer, you can use the following ways to pass data to view:
+
+* Using ViewBag
 
 ```csharp
-
-// Use ViewBag
 ViewBag.Name = "Sohan";
 ViewBag.Comment = myComment;
-...
+```
 
-//Or, use ViewData
+* Using ViewData
+
+```csharp
 ViewData["Name"] = "Sohan";
 ViewData["Comment"] = myComment;
-...
+```
 
-//Or, Use Strongly Typed Model
+* Using Strongly Typed Model
+
+```csharp
 var comment = new Comment {From = me, To = you, Message = "Great Work!"};
-ViewData = new ViewDataDictionary(comment);
-            
+ViewData = new ViewDataDictionary(comment);   
 ```
 
 
