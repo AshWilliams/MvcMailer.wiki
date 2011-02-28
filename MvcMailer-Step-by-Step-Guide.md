@@ -100,7 +100,79 @@ In case you want to drop the emails in a local folder, just uncomment Method 2 a
       </smtp>      
 ```
 
-In case you are new to .Net Mail library, this configuration is used by the System.Net.Mail library and there is nothing specific to MvcMailer.
+In case you are new to the .Net Mail library, this configuration is used by the System.Net.Mail and there is nothing specific to MvcMailer.
+
+## Send Email
+### Edit Mailer Method
+You will edit your mailer method and pass useful data to views. For example, you can do the following:
+
+```csharp
+public virtual MailMessage Welcome()
+{
+	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
+	
+	mailMessage.To.Add("sohan39@example.com");
+	ViewBag.Name = "Sohan";
+	PopulateBody(mailMessage, viewName: "Welcome");
+
+	return mailMessage;
+}
+```
+
+### Edit View
+Edit Views/UserMailer/_Layout.cshtml to set your master page.
+```html
+<html>
+	<head></head>
+	<body>
+          <h1>MvcMailer</h1>
+          @RenderBody()
+          <br />
+          ---
+          <br />
+          Thank you!
+	</body>
+</html>
+```
+
+Edit Views/UserMailer/Welcome.cshtml to set your view:
+
+```html
+Hello @ViewBag.Name:<br />
+Welcome to MvcMailer and enjoy your time!<br />
+```
+
+### Send Mail from Controller
+Add a Reference to IUserMailer
+
+```csharp
+using System.Web;
+using System.Web.Mvc;
+using MvcMailer_Example.Mailers;
+using Mvc.Mailer;
+
+namespace MvcMailer_Example.Controllers
+{
+    public class HomeController : Controller
+    {
+        private IUserMailer _userMailer = new UserMailer();
+        public IUserMailer UserMailer
+        {
+            get{return _userMailer;}
+            set{_userMailer = value;}
+        }
+...
+```
+
+Use the Reference to Send Email:
+
+```csharp
+public ActionResult SendWelcomeMessage()
+{
+     UserMailer.Welcome().Send();
+     return RedirectToAction("Index");
+}
+```
 
 
 
