@@ -1,29 +1,12 @@
 # Introduction
 
-MvcMailer provides you an ActionMailer style email sending package for ASP.Net MVC 3. So, you can produce professional looking emails composed of your MVC master pages and views. But you get more than just this, keep reading to see its features, one by one, with example code.
+MvcMailer provides you with an ActionMailer style email sending NuGet Package for ASP.Net MVC 3. So, you can produce professional looking emails composed of your MVC master pages and views with ViewBag.
 
-Sending Email
+## Installing MvcMailer NuGet Package
 
-Mailer
+Open package manager and type:
 
-View
+> install-package MvcMailer
 
-Master Page
+[[install-package.png]]
 
-View Page
-
-Absolute URL
-
-Controller
-
-Configuration
-
-Multi-part Emails with Alternate Views
-
-Offline Mailing
-
-Asynchronous Mail Sending
-
-Testing Controller
-
-Unit Testing Mailer
