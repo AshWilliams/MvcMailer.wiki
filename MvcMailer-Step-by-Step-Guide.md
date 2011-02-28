@@ -2,15 +2,15 @@
 
 MvcMailer provides you with an ActionMailer style email sending NuGet Package for ASP.Net MVC 3. So, you can produce professional looking emails composed of your MVC master pages and views with ViewBag.
 
-## Installing MvcMailer NuGet Package
+## Install MvcMailer NuGet Package
 
-Open package manager and type:
+Open your package manager and type:
 
 ```sh
 PM> install-package MvcMailer
 ```
 
-This should produce something like the following:
+You will see something like the following:
 
 ```sh
 'T4Scaffolding (≥ 0.9.6)' not installed. Attempting to retrieve dependency from source...
