@@ -176,5 +176,138 @@ public ActionResult SendWelcomeMessage()
 
 Now, you know the basics of sending emails using MvcMailer. However, you could a lot more with MvcMailer. Keep reading if you are interested!
 
+## Unit Testing Mailers
 
+If you have a mailer method like the following:
+
+```csharp
+public virtual MailMessage Welcome()
+{
+	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
+	
+	mailMessage.To.Add("sohan39@example.com");
+	ViewBag.Name = "Sohan";
+	PopulateBody(mailMessage, viewName: "Welcome");
+
+	return mailMessage;
+}
+```
+
+You can write a unit test code like this:
+
+```csharp
+//Test using NUnit and Moq
+
+using System.Linq;
+using NUnit.Framework;
+using Moq;
+using MvcMailer_Example.Mailers;
+using System.Net.Mail;
+
+namespace MvcMailer_Example.Tests.Mailers
+{
+    [TestFixture]
+    public class UserMailerTest
+    {
+        private Mock<UserMailer> _userMailerMock;
+        
+        [SetUp]
+        public void Setup()
+        {
+            //setup the mock
+            _userMailerMock = new Mock<UserMailer>();
+            //CallBase will ensure it calls real implementations other than the mocked out methods
+            _userMailerMock.CallBase = true;
+        }
+
+        [Test]
+        public void Test_WelcomeMessage()
+        {
+            //Arrange: Moq out the PopulateBody method
+            _userMailerMock.Setup(mailer => mailer.PopulateBody(It.IsAny<MailMessage>(), "Welcome", null));
+
+            //Act
+            var mailMessage = _userMailerMock.Object.Welcome();
+
+            //Assert
+            _userMailerMock.VerifyAll();
+            Assert.AreEqual("Sohan", _userMailerMock.Object.ViewBag.Name);
+            Assert.AreEqual("Welcome to MvcMailer", mailMessage.Subject);
+            Assert.AreEqual("sohan39@example.com", mailMessage.To.First().ToString());
+        }
+
+    }
+}
+
+```
+
+## Unit Testing A Controller That Uses Mailer
+Since the scaffold generates the interface for you, its as easy as testing model repositories. Say, you have the following controller action that sends an Email:
+
+```csharp
+public ActionResult SendWelcomeMessage()
+{
+    UserMailer.Welcome().Send();
+    return RedirectToAction("Index");
+}
+```
+
+You can write the following test for this:
+
+```csharp
+using System.Net.Mail;
+using System.Web.Mvc;
+using Moq;
+using Mvc.Mailer;
+using MvcMailer_Example.Controllers;
+using MvcMailer_Example.Mailers;
+using NUnit.Framework;
+
+namespace MvcMailer_Example.Tests.Controllers
+{
+    [TestFixture]
+    public class HomeControllerTests
+    {
+        private Mock<IUserMailer> _userMailerMock;
+        private HomeController _homeController;
+
+        [SetUp]
+        public void Setup()
+        {
+            _homeController = new HomeController();
+
+            _userMailerMock = new Mock<IUserMailer>();
+            _homeController.UserMailer = _userMailerMock.Object;
+            
+            MailerBase.IsTestModeEnabled = true;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            TestSmtpClient.SentMails.Clear();
+        }
+
+        [Test]
+        public void Test_SendWelcomeMessage()
+        {
+            //Arrange
+            var mailMessage = new MailMessage();
+            _userMailerMock.Setup(userMailer => userMailer.Welcome()).Returns(mailMessage);
+
+            //Act
+            var actionResult = _homeController.SendWelcomeMessage();
+
+            //Assert
+            _userMailerMock.VerifyAll();
+            Assert.AreEqual(1, TestSmtpClient.SentMails.Count);
+            Assert.AreEqual(mailMessage, TestSmtpClient.SentMails[0]);
+
+            var routeValues = (actionResult as RedirectToRouteResult).RouteValues;
+            Assert.AreEqual(routeValues["action"], "Index");
+        }
+    }
+}
+
+```
 
