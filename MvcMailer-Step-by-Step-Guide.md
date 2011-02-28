@@ -12,7 +12,8 @@ Because you want to:
 * Easily write unit test for email sending code
 * Send multi-part emails
 * Send emails with attachments
-* Do some or all the above painlessly.
+* Send emails asynchronously
+* Do some or all the above **painlessly**.
 
 Now that you are convinced, please install the package!
 
@@ -39,6 +40,7 @@ Successfully added 'EFCodeFirst 0.8' to MvcMailer-Example.
 Successfully added 'T4Scaffolding 0.9.6' to MvcMailer-Example.
 Successfully added 'MvcMailer 0.9' to MvcMailer-Example.
 ```
+
 MvcMailer is at version 0.9 at the time of writing this wiki.
 
 ## Scaffold Your Mailer
@@ -47,6 +49,7 @@ Scaffold is your one-liner friend that produces mailers, their master pages and 
 ```sh
 PM> Scaffold Mailer UserMailer Welcome,PasswordReset
 ```
+
 You should see the following:
 
 ```sh
@@ -57,13 +60,13 @@ Added MyScaffolder output 'Views\UserMailer\Welcome.cshtml'
 Added MyScaffolder output 'Views\UserMailer\PasswordReset.cshtml'
 ```
 
-If you follow the output, you will see the following:
+Now, you got these files into your project:
 
 * **Mailers\IUserMailer.cs** defines your mailer interface with two methods - Welcome and PasswordReset.
 
 * **Mailers\UserMailer.cs** is your Mailer class that implements IUserMailer and extends MailerBase. MailerBase extends ControllerBase so that your mailer is just like your controller. 
 
-Your UserMailer already has meaningful code in it, for example look at the following Welcome() method:
+Your UserMailer already has meaningful code in it, for example take a look at the following Welcome() method:
 
 ```csharp
 public virtual MailMessage Welcome()
@@ -77,6 +80,7 @@ public virtual MailMessage Welcome()
 	return mailMessage;
 }
 ```
+
 Typically, you will edit this method body and pass models to your views, as you do in your controllers. You can use ViewData, ViewBag and strongly typed Models with your views and master pages.
 
 * **Views\UserMailer** contains your master page and email views.
@@ -385,9 +389,54 @@ Views
 
 MvcMailer will look for both text and html versions. In case it finds both, it will send a multi-part email containing both parts. Otherwise, it will decide based on what is passed to UserMailer.IsBodyHtml property.
 
+## Send Email Asynchronously
+
+You can simply use the SendAsync extension method for MailMessage:
+
+```csharp
+using Mvc.Mailer;
+...
+
+public ActionResult SendWelcomeMessage()
+{
+    UserMailer.Welcome().SendAsync();
+    return RedirectToAction("Index");
+}
+```
+
+## Test Asynchronous Email Sending
+
+If you use SendAsyc, you can write the following code to test it:
+
+```csharp
+[TearDown]
+public void TearDown()
+{
+    TestSmtpClient.SentMails.Clear();
+    TestSmtpClient.WasLastCallAsync = false;
+}
+
+[Test]
+public void Test_SendWelcomeMessage_sends_async()
+{
+    //Arrange
+    var mailMessage = new MailMessage();
+    _userMailerMock.Setup(userMailer => userMailer.Welcome()).Returns(mailMessage);
+
+    //Act
+    var actionResult = _homeController.SendWelcomeMessage();
+
+    //Assert
+    _userMailerMock.VerifyAll();
+    Assert.IsTrue(TestSmtpClient.WasLastCallAsync);
+}
+```
+
+
+
 ## Upcoming Features
 
 * Improved multi-part emailing
 * Email sending from a background process
 * VB Code example
-* Example and tool support for using aspx view.
+* Example and tool support for using aspx view
