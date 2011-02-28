@@ -311,3 +311,51 @@ namespace MvcMailer_Example.Tests.Controllers
 
 ```
 
+## Sending Email with Attachments
+
+Just add your attachments to your MailMessage object. For example, you can do the following:
+
+```csharp
+public virtual MailMessage Welcome(string attachmentPath)
+{
+	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
+        ...
+        mailMessage.Attachments.Add(new Attachment(attachmentPath));
+	PopulateBody(mailMessage, "Welcome");
+	return mailMessage;
+}
+```
+
+
+## Passing Data to Mailer Views
+
+You can use the following ways to pass data to view:
+
+```csharp
+
+// Use ViewBag
+ViewBag.Name = "Sohan";
+ViewBag.Comment = myComment;
+...
+
+//Or, use ViewData
+ViewData["Name"] = "Sohan";
+ViewData["Comment"] = myComment;
+...
+
+//Or, Use Strongly Typed Model
+var comment = new Comment {From = me, To = you, Message = "Great Work!"};
+ViewData = new ViewDataDictionary(comment);
+            
+```
+
+## Multi-part Emails
+
+You can send both text/plain and text/html parts for a single email. To do this, you will need the following:
+
+* Add two email master pages, e.g. Views/UserMailer/_Layout.cshtml and Views/UserMailer/_Layout.text.cshtml 
+* Add two email content pages, e.g. Views/UserMailer/Welcome.cshtml and Views/UserMailer/Welcome.text.cshtml
+* The pair ending with .text.cshtml will be renderd as text/plain and the other pair will be text/html MIME.
+* No change necessary in your UserMailer or controller code. Its all done based on convention.
+
+
