@@ -1,4 +1,3 @@
-
 ## Introduction
 
 MvcMailer provides you with an ActionMailer style email sending NuGet Package for ASP.Net MVC 3. So, you can produce professional looking emails composed of your MVC master pages and views with ViewBag.
@@ -467,7 +466,6 @@ PopulateLinkedResources(htmlPart, resources);
 
 ## Upcoming Features
 
-* Improved multi-part emailing
 * Email sending from a background process
 * VB Code example
 * Example and tool support for using aspx view
