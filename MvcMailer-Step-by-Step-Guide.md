@@ -102,7 +102,7 @@ In case you want to drop the emails in a local folder, just uncomment Method 2 a
 ```xml
 <!-- Method#2: Dump emails to a local directory -->      
 <smtp from="some-email@gmail.com" deliveryMethod="SpecifiedPickupDirectory">
-     <specifiedPickupDirectory pickupDirectoryLocation="c:\emails\"/>
+     <specifiedPickupDirectory pickupDirectoryLocation="<email_directory_path>"/>
 </smtp>      
 ```
 
