@@ -6,7 +6,7 @@ MvcMailer provides you with an ActionMailer style email sending NuGet Package fo
 
 Because you want to:
 
-* Get write clean code to send emails instead of spaghetti code
+* Write clean code to send emails instead of spaghetti code
 * Reuse the power of master pages, views and data
 * Easily write unit test for email sending code
 * Send multi-part emails
