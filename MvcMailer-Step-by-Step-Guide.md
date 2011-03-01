@@ -427,6 +427,37 @@ public void Test_SendWelcomeMessage_sends_async()
 }
 ```
 
+## Embed Image Inside Email
+
+Sometimes you want to embed an image or other resources directly inline with the email. This is better for cases when you want the recipients to see the images and other resources while offline. MvcMailer makes is simpler for you. Here is an example:
+
+### In Your View
+
+```html
+<img src="cid:logo" alt="Test image" />
+```
+
+Here, cid:logo will refer to the resource with Id logo. To set this resource, in your mailer do the following:
+
+```csharp
+//Instead of PopulateBody use Populate part
+var htmlPart = PopulatePart(mailMessage, "WelcomeMessage", "text/html");
+PopulateLinkedResource(htmlPart, "logo", logoPath);
+```
+
+This will deliver the image inline with your email. To test this code, you can mock out both the Populatepart and PopulateLinkedResource methods of your Mailer.
+
+If you need multiple linked resources, just use the PopulateLinkedResources method instead and pass a Dictionary<string, string> where key is content Id and value is the file path. For example, you can do the following in your Mailer:
+
+```csharp
+var htmlPart = PopulatePart(mailMessage, "WelcomeMessage", "text/html");
+var resources = new Dictionary<string, string>{
+    {"logo", logoPath},
+    {"banner", bannerPath}
+};
+PopulateLinkedResources(htmlPart, resources);
+
+```
 
 
 ## Upcoming Features
