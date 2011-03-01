@@ -463,6 +463,19 @@ PopulateLinkedResources(htmlPart, resources);
 
 ```
 
+## Email Sending from a Background Process
+
+Do you need to send emails from a background process? Yes, you're right. You don't want to block your request/response cycle for that notification email to be sent. Instead, what you want is a background process that does it for you, even if it's sent after a short delay. Here's what you can do:
+
+* Save your email related data into a database.
+* Create a REST/SOAP web service that sends out the emails. This will ensure your Mailer has access to the HttpContext, which is essential for the core ASP.NET MVC framework to work properly. For example, to find your views, produce URLs, and perform authentication/authorization.
+* Create a simple App that calls the web service. This could be a windows service app or an executable app running under Windows Scheduled task.
+
+A future version of MvcMailer is likely to have support for this. But it is hard because of two reasons:
+
+* MailMessage is not Serializable out of the box and has a lot of complex fields and associations.
+* The core ASP.NET framework still needs HttpContext :(
+
 
 ## Upcoming Features
 
