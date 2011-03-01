@@ -215,7 +215,7 @@ public ActionResult SendWelcomeMessage()
 }
 ```
 
-Now, you know the basics of sending emails using MvcMailer. However, you could a lot more with MvcMailer. Keep reading if you are interested!
+Now, you know the basics of sending emails using MvcMailer. However, you could get a lot more done with MvcMailer. Keep reading if you are interested!
 
 ## Unit Test Your Mailers
 
