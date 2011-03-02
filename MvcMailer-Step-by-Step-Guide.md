@@ -442,25 +442,9 @@ Here, cid:logo will refer to the resource with Id logo. To set this resource, in
 ### In Your Mailer
 
 ```csharp
-//Instead of PopulateBody use Populate part
-var htmlPart = PopulatePart(mailMessage, "WelcomeMessage", "text/html");
-PopulateLinkedResource(htmlPart, "logo", logoPath);
-```
-
-This will deliver the image inline with your email. To test this code, you can mock out both the Populatepart and PopulateLinkedResource methods of your Mailer.
-
-### Multiple Linked Resources
-
-If you need multiple linked resources, just use the PopulateLinkedResources method instead and pass a Dictionary<string, string> where key is content Id and value is the file path. For example, you can do the following in your Mailer:
-
-```csharp
-var htmlPart = PopulatePart(mailMessage, "WelcomeMessage", "text/html");
-var resources = new Dictionary<string, string>{
-    {"logo", logoPath},
-    {"banner", bannerPath}
-};
-PopulateLinkedResources(htmlPart, resources);
-
+var resources = new Dictionary<string, string>();
+resources["logo"] = logoPath;
+PopulateBody(mailMessage, "WelcomeMessage", resources);
 ```
 
 ## Email Sending from a Background Process
