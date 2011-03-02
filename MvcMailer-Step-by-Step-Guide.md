@@ -384,6 +384,18 @@ Views
 
 MvcMailer will look for both text and html versions. In case it finds both, it will send a multi-part email containing both parts. Otherwise, it will decide based on what is passed to UserMailer.IsBodyHtml property.
 
+Coming in V1.0 you will be able to use the -Text switch to Scaffold both html and plain text view files using the following.
+
+```sh
+PM> scaffold Mailer MyMailer Hello -Text
+Added MvcMailer output 'Mailers\IMyMailer.cs'
+Added MvcMailer output 'Mailers\MyMailer.cs'
+Added MyScaffolder output 'Views\MyMailer\_Layout.cshtml'
+Added MyScaffolder output 'Views\MyMailer\Hello.cshtml'
+Added MyScaffolder output 'Views\MyMailer\_Layout.text.cshtml'
+Added MyScaffolder output 'Views\MyMailer\Hello.text.cshtml'
+```
+
 ## Send Email Asynchronously
 
 You can simply use the SendAsync extension method for MailMessage:
@@ -427,7 +439,7 @@ public void Test_SendWelcomeMessage_sends_async()
 }
 ```
 
-## Embed Image or LinkedResource Inside Email
+## Embed Image or LinkedResource Inside Email (Coming in V1.0)
 
 Sometimes you want to embed an image or other resources directly inline with the email. This is better for cases when you want the recipients to see the images and other resources while offline. MvcMailer makes is simpler for you. Here is an example:
 
