@@ -88,7 +88,7 @@ Coming in Version 1.0
 
 When you install MvcMailer it automatically sets the Scaffolder called Mailer to one of Mailer.Razor or Mailer.Aspx depending on the project files. So, if you are using Aspx/Razor view engine, your scaffolder will produce aspx and razor views respectively.
 
-When scaffolding, you can provide a switch -NoInterface if you don't like the interface for your mailers. For example the following one will not create IMyMailer,
+When scaffolding, you can provide a switch **-NoInterface** if you don't like the interface for your mailers. For example the following one will not create IMyMailer,
 
 ```sh
 PM> Scaffold Mailer MyMailer Welcome -NoInterface
