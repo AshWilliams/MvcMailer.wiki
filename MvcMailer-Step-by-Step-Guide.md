@@ -445,16 +445,9 @@ Sometimes you want to embed an image or other resources directly inline with the
 
 ### In Your View
 
-```html
-<img src="cid:logo" alt="Test image" />
-```
-
-Or you can also use the helper
-
 ```csharp
 @Html.InlineImage("logo", "Company Logo")
 ```
-
 
 Here, cid:logo will refer to the resource with Id logo. To set this resource, in your mailer do the following:
 
