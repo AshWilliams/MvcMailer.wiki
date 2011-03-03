@@ -487,4 +487,3 @@ A future version of MvcMailer is likely to have support for this. But it is hard
 
 * Email sending from a background process
 * VB Code example
-* Example and tool support for using aspx view
