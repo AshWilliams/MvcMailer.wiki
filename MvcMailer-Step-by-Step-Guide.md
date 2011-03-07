@@ -465,7 +465,7 @@ client.SendCompleted += (sender, e) =>
     //Use e.UserState
 };
 
-new MyMailer().Welcome().SendAsync("some data", client);
+new MyMailer().Welcome().SendAsync("user state object", client);
 ```
 
 
