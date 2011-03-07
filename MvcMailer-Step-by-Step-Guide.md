@@ -84,8 +84,6 @@ PM> Scaffold Mailer CommentMailer CommentPosted,Liked
 PM> Scaffold Mailer ReportMailer ReportProduced,ReportSent,ReportLoading
 ```
 
-Coming in Version 1.0
-
 When you install MvcMailer it automatically sets the Scaffolder called Mailer to one of Mailer.Razor or Mailer.Aspx depending on the project files. So, if you are using Aspx/Razor view engine, your scaffolder will produce aspx and razor views respectively.
 
 When scaffolding, you can provide a switch **-NoInterface** if you don't like the interface for your mailers. For example the following one will not create IMyMailer,
@@ -394,7 +392,7 @@ Views
 
 MvcMailer will look for both text and html versions. In case it finds both, it will send a multi-part email containing both parts. Otherwise, it will decide based on what is passed to UserMailer.IsBodyHtml property.
 
-Coming in V1.0 you will be able to use the -WithText switch to Scaffold both html and plain text view files using the following.
+You can use the -WithText switch to Scaffold both html and plain text view files using the following.
 
 ```sh
 PM> scaffold Mailer MyMailer Hello -WithText
@@ -450,7 +448,7 @@ public void Test_SendWelcomeMessage_sends_async()
 ```
 
 ### Handle Events for Asynchronous Email
-You may want to handle events related to Asynchronous Emails. For example, you might need to take action when an asynchronous email sending is successful or not. Here's an example for you (coming in V 1.0):
+You may want to handle events related to Asynchronous Emails. For example, you might need to take action when an asynchronous email sending is successful or not. Here's an example for you:
 
 ```csharp
 var client = new SmtpClientWrapper();
@@ -469,7 +467,7 @@ new MyMailer().Welcome().SendAsync("user state object", client);
 ```
 
 
-## Embed Image or LinkedResource Inside Email (Coming in V1.0)
+## Embed Image or LinkedResource Inside Email
 
 Sometimes you want to embed an image or other resources directly inline with the email. This is better for cases when you want the recipients to see the images and other resources while offline. MvcMailer makes is simpler for you. Here is an example:
 
