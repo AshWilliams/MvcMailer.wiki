@@ -449,6 +449,26 @@ public void Test_SendWelcomeMessage_sends_async()
 }
 ```
 
+### Handle Events for Asynchronous Email
+You may want to handle events related to Asynchronous Emails. For example, you might need to take action when an asynchronous email sending is successful or not. Here's an example for you (coming in V 1.0):
+
+```csharp
+var client = new SmtpClientWrapper();
+
+client.SendCompleted += (sender, e) =>
+{
+    if (e.Error != null || e.Cancelled)
+    {
+        // Handle Error
+    }
+
+    //Use e.UserState
+};
+
+new MyMailer().Welcome().SendAsync("some data", client);
+```
+
+
 ## Embed Image or LinkedResource Inside Email (Coming in V1.0)
 
 Sometimes you want to embed an image or other resources directly inline with the email. This is better for cases when you want the recipients to see the images and other resources while offline. MvcMailer makes is simpler for you. Here is an example:
