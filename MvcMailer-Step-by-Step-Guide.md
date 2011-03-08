@@ -392,7 +392,7 @@ Views
 
 MvcMailer will look for both text and html versions. In case it finds both, it will send a multi-part email containing both parts. Otherwise, it will decide based on what is passed to UserMailer.IsBodyHtml property.
 
-You can use the -WithText switch to Scaffold both html and plain text view files using the following.
+You can use the **-WithText** switch to Scaffold both html and plain text view files using the following.
 
 ```sh
 PM> scaffold Mailer MyMailer Hello -WithText
