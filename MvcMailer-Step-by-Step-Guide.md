@@ -183,6 +183,10 @@ Hello @ViewBag.Name:<br />
 Welcome to MvcMailer and enjoy your time!<br />
 ```
 
+### Support for ASPX Views
+
+MvcMailer scaffolder defaults to your project's preferred view engine. So, if you're using ASPX, you will see .Master and .ASPX views instead of .cshtml ones - but the flavor should be same!
+
 ### Absolute URL Using Url.Abs 
 
 Unlike the relative URLs in your web app, your email recipients will need to get absolute URLs for links and images. You can use the Url.Abs extension method from MvcMailer as shown below:
