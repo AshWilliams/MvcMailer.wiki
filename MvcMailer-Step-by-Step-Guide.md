@@ -221,7 +221,7 @@ Use the Reference to Send Email:
 
 ```csharp
 //This is important, for the Send() extension method
-using Mvc.Mailer
+using Mvc.Mailer;
 ...
 public ActionResult SendWelcomeMessage()
 {
