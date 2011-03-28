@@ -200,10 +200,10 @@ PM> Set-DefaultScaffolder -Name Mailer -Scaffolder Mailer.Aspx
 If you do not intend to change your default Mailer, you can invoke one of the following to produce your desired view files:
 
 ```sh
-# This will set Mailer scaffolder to Razor
+# This will produce Razor views
 PM> Scaffold Mailer.Razor UserMailer Welcome,GoodBye
 
-# This will set Mailer scaffolder to Aspx
+# This will produce Aspx views
 PM> Scaffold Mailer.Aspx UserMailer Welcome,GoodBye
 
 ```
