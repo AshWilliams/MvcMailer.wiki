@@ -187,6 +187,27 @@ Welcome to MvcMailer and enjoy your time!<br />
 
 MvcMailer scaffolder defaults to your project's preferred view engine. So, if you're using ASPX, you will see .Master and .ASPX views instead of the .cshtml ones - but the flavor should be same!
 
+### Forcing the Scaffolder to use Razor or ASPX
+
+```sh
+# This will set Mailer scaffolder to Razor
+PM> Set-DefaultScaffolder -Name Mailer -Scaffolder Mailer.Razor
+
+# This will set Mailer scaffolder to Aspx
+PM> Set-DefaultScaffolder -Name Mailer -Scaffolder Mailer.Aspx
+```
+
+If you do not intend to change your default Mailer, you can invoke one of the following to produce your desired view files:
+
+```sh
+# This will set Mailer scaffolder to Razor
+PM> Scaffold Mailer.Razor UserMailer Welcome,GoodBye
+
+# This will set Mailer scaffolder to Aspx
+PM> Scaffold Mailer.Aspx UserMailer Welcome,GoodBye
+
+```
+
 ### Absolute URL Using Url.Abs 
 
 Unlike the relative URLs in your web app, your email recipients will need to get absolute URLs for links and images. You can use the Url.Abs extension method from MvcMailer as shown below:
