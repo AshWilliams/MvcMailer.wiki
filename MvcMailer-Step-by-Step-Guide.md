@@ -246,7 +246,7 @@ using Mvc.Mailer;
 ...
 public ActionResult SendWelcomeMessage()
 {
-     UserMailer.Welcome().Send();
+     UserMailer.Welcome().Send(); //Send() extension method: using Mvc.Mailer
      return RedirectToAction("Index");
 }
 ```
