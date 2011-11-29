@@ -159,6 +159,14 @@ var comment = new Comment {From = me, To = you, Message = "Great Work!"};
 ViewData = new ViewDataDictionary(comment);   
 ```
 
+* Using Strongly Typed Model with default HtmlHelper 
+use @Html.DisplayFor(model => model.Property) in your view
+
+```csharp
+var comment = new Comment {From = me, To = you, Message = "Great Work!"};
+ViewData.Model = comment 
+```
+
 
 ### Edit Your Master Page
 Edit Views/UserMailer/_Layout.cshtml to write your email master page.
