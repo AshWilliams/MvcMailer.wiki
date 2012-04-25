@@ -45,7 +45,7 @@ MvcMailer is at version 0.9 at the time of writing this wiki.
 Scaffold is your friend that produces your mailer with master pages and views. Run the following command in your Package Manager console:
 
 ```sh
-PM> Scaffold Mailer UserMailer Welcome,PasswordReset
+PM> Scaffold Mailer.Razor UserMailer Welcome,PasswordReset
 ```
 
 You should see the following:
@@ -80,8 +80,8 @@ Typically, you will edit this method body and pass models to your views, as you 
 However, if you need more mailers, just use the scaffold command as follows:
 
 ```sh
-PM> Scaffold Mailer CommentMailer CommentPosted,Liked
-PM> Scaffold Mailer ReportMailer ReportProduced,ReportSent,ReportLoading
+PM> Scaffold Mailer.Razor CommentMailer CommentPosted,Liked
+PM> Scaffold Mailer.Razor ReportMailer ReportProduced,ReportSent,ReportLoading
 ```
 
 When you install MvcMailer it automatically sets the Scaffolder called Mailer to one of Mailer.Razor or Mailer.Aspx depending on the project files. So, if you are using Aspx/Razor view engine, your scaffolder will produce aspx and razor views respectively.
@@ -89,7 +89,7 @@ When you install MvcMailer it automatically sets the Scaffolder called Mailer to
 When scaffolding, you can provide a switch **-NoInterface** if you don't like the interface for your mailers. For example the following one will not create IMyMailer,
 
 ```sh
-PM> Scaffold Mailer MyMailer Welcome -NoInterface
+PM> Scaffold Mailer.Razor MyMailer Welcome -NoInterface
 ```
 
 ## Configure SMTP Client
@@ -541,3 +541,11 @@ A future version of MvcMailer is likely to have support for this. But it is hard
 
 * Email sending from a background process
 * VB Code example
+
+## Troubleshooting
+
+See
+https://github.com/smsohan/MvcMailer/issues/37
+http://stackoverflow.com/questions/10241797/error-scaffolding-with-mvcmailer-in-mvc-4
+
+for issues and solutions that seem fairly common.
