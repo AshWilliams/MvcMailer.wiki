@@ -75,6 +75,22 @@ public virtual MailMessage Welcome()
 }
 ```
 
+```csharp 
+//New API Starting MvcMailer 1.2
+public virtual MailMessage Welcome()
+{
+	//ViewBag.Data = someObject;
+	return Populate(x => {
+              x.ViewName = "Welcome";
+              x.To.Add("some-email@example.com");
+              x.Subject = "Welcome";
+        });
+
+}
+```
+
+
+
 Typically, you will edit this method body and pass models to your views, as you do in your controllers. You can use ViewData, ViewBag and strongly typed Models with your views and master pages. **Views\UserMailer** contains your master page and email views.
 
 However, if you need more mailers, just use the scaffold command as follows:
@@ -94,7 +110,7 @@ PM> Scaffold Mailer.Razor MyMailer Welcome -NoInterface
 
 ## Configure SMTP Client
 
-MvcMailer already added the following smtp configuration section in your web.config file. Open web.config and you will see the following:
+MvcMailer already added the following smtp configuration section in your Web.config file. Open web.config and you will see the following:
 
 ```xml
 <!-- Method#1: Configure smtp server credentials -->
