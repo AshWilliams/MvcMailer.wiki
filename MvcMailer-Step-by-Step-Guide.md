@@ -250,13 +250,12 @@ If you have a mailer method like the following:
 ```csharp
 public virtual MvcMailMessage Welcome()
 {
-	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
-	
-	mailMessage.To.Add("sohan39@example.com");
 	ViewBag.Name = "Sohan";
-	PopulateBody(mailMessage, viewName: "Welcome");
-
-	return mailMessage;
+	return Populate(x =>{
+          x.Subject = "Welcome to MvcMailer";
+	  x.To.Add("sohan39@example.com");
+          x.viewName = "Welcome";
+        });
 }
 ```
 
