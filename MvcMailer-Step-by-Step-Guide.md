@@ -105,15 +105,13 @@ In case you are new to the .Net Mail library, this configuration is used by the 
 You will edit your mailer method and pass useful data to views. For example, you can do the following:
 
 ```csharp
-public virtual MailMessage Welcome()
+public virtual MvcMailMessage Welcome()
 {
-	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
-	
-	mailMessage.To.Add("sohan39@example.com");
 	ViewBag.Name = "Sohan";
-	PopulateBody(mailMessage, viewName: "Welcome");
-
-	return mailMessage;
+	return Populate(x =>{
+          x.viewName = "Welcome";
+          x.To.Add("sohan39@example.com");
+        });
 }
 ```
 
@@ -250,7 +248,7 @@ Now, you know the basics of sending emails using MvcMailer. However, you could g
 If you have a mailer method like the following:
 
 ```csharp
-public virtual MailMessage Welcome()
+public virtual MvcMailMessage Welcome()
 {
 	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
 	
