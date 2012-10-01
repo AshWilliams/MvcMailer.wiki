@@ -22,24 +22,6 @@ Open your package manager and type:
 PM> install-package MvcMailer
 ```
 
-You will see something like the following:
-
-```sh
-'T4Scaffolding (≥ 0.9.6)' not installed. Attempting to retrieve dependency from source...
-Done.
-'EFCodeFirst (≥ 0.8)' not installed. Attempting to retrieve dependency from source...
-Done.
-You are downloading EFCodeFirst from Microsoft, the license agreement to which is available at...
-Successfully installed 'EFCodeFirst 0.8'.
-Successfully installed 'T4Scaffolding 0.9.6'.
-Successfully installed 'MvcMailer 0.9'.
-Successfully added 'EFCodeFirst 0.8' to MvcMailer-Example.
-Successfully added 'T4Scaffolding 0.9.6' to MvcMailer-Example.
-Successfully added 'MvcMailer 0.9' to MvcMailer-Example.
-```
-
-MvcMailer is at version 0.9 at the time of writing this wiki.
-
 ## Scaffold Your Mailer
 
 Scaffold is your friend that produces your mailer with master pages and views. Run the following command in your Package Manager console:
@@ -62,21 +44,7 @@ Added MyScaffolder output 'Views\UserMailer\PasswordReset.cshtml'
 
 Your already got meaningful code in UserMailer. For example, take a look at the following Welcome() method:
 
-```csharp
-public virtual MailMessage Welcome()
-{
-	var mailMessage = new MailMessage{Subject = "Welcome"};
-
-	//mailMessage.To.Add("some-email@example.com");
-	//ViewBag.Data = someObject;
-	PopulateBody(mailMessage, viewName: "Welcome");
-
-	return mailMessage;
-}
-```
-
 ```csharp 
-//New API Starting MvcMailer 1.2
 public virtual MailMessage Welcome()
 {
 	//ViewBag.Data = someObject;
