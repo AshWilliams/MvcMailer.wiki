@@ -45,7 +45,7 @@ Added MyScaffolder output 'Views\UserMailer\PasswordReset.cshtml'
 Your already got meaningful code in UserMailer. For example, take a look at the following Welcome() method:
 
 ```csharp 
-public virtual MailMessage Welcome()
+public virtual MvcMailMessage Welcome()
 {
 	//ViewBag.Data = someObject;
 	return Populate(x => {
