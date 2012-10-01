@@ -383,13 +383,12 @@ namespace MvcMailer_Example.Tests.Controllers
 Just add your attachments to your MailMessage object. For example, you can do the following:
 
 ```csharp
-public virtual MailMessage Welcome(string attachmentPath)
+public virtual MvcMailMessage Welcome(string attachmentPath)
 {
-	var mailMessage = new MailMessage{Subject = "Welcome to MvcMailer"};
-        ...
-        mailMessage.Attachments.Add(new Attachment(attachmentPath));
-	PopulateBody(mailMessage, "Welcome");
-	return mailMessage;
+	return Populate(x => {
+          x.viewName = "Welcome";
+          x.Attachments.Add(new Attachment(attachmentPath));
+        });
 }
 ```
 
