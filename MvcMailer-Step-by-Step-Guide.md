@@ -290,7 +290,7 @@ namespace MvcMailer_Example.Tests.Mailers
         public void Test_WelcomeMessage()
         {
             //Arrange: Moq out the PopulateBody method
-            _userMailerMock.Setup(mailer => mailer.PopulateBody(It.IsAny<MailMessage>(), "Welcome", null));
+            _userMailerMock.Setup(mailer => mailer.PopulateBody(It.IsAny<MvcMailMessage>(), "Welcome", It.IsAny<string>(), null));
 
             //Act
             var mailMessage = _userMailerMock.Object.Welcome();
