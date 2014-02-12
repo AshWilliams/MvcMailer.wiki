@@ -523,6 +523,7 @@ A future version of MvcMailer is likely to have support for this. But it is hard
 * VB Code example
 
 ## Troubleshooting
+For Visual Studio 2013 issues with T4Scaffolding, Use the pre-release version at https://www.nuget.org/packages/MvcMailer-vs2013/
 
 See
 https://github.com/smsohan/MvcMailer/issues/37
