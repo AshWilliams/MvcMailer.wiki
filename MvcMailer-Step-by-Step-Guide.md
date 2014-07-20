@@ -22,7 +22,6 @@ Open your package manager and type:
 PM> install-package MvcMailer
 
 OR: For those using VS 2013 use this
-
 PM> install-package MvcMailer-vs2013 -pre
 ```
 See more details as to why [here.](https://github.com/smsohan/MvcMailer/pull/125)
