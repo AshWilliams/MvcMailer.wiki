@@ -16,15 +16,19 @@ Now that you are convinced, please install the package!
 
 ## Install MvcMailer NuGet Package
 
-Open your package manager and type:
+#### If you are NOT using VS 2013, open your package manager and type:
 
 ```sh
 PM> install-package MvcMailer
+```
 
-OR: For those using VS 2013 use this
+#### Or if you are using VS 2013, do *both* of these:
+```sh
+PM> Install-Package MvcScaffolding -Version 1.0.8-vs2013 -Pre
+...
 PM> install-package MvcMailer-vs2013 -pre
 ```
-See more details as to why there are two options [here.](http://stackoverflow.com/questions/10241797/error-scaffolding-with-mvcmailer-in-mvc-4)
+See more details as to why there are two options [here](http://stackoverflow.com/questions/10241797/error-scaffolding-with-mvcmailer-in-mvc-4) and [here](http://stackoverflow.com/questions/19081028/scaffolding-controllers-with-repositories-in-mvc5-ef6-visualstudio-2013).
 
 ## Scaffold Your Mailer
 
